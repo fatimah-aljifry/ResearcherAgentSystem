@@ -1,8 +1,6 @@
-# AI Agents — Project Starter
+# AI Agents — Researcher Project 
 
-Build a production-grade multi-agent research system from scratch.
-You are given the observability foundation and a working `BaseAgent` skeleton.
-Your job: implement the ReAct loop, then design your own multi-agent pipeline.
+
 
 ---
 
@@ -13,21 +11,21 @@ project_starter/
 ├── pyproject.toml           # Dependencies
 ├── .env.example             # Environment variable template
 └── src/
-    ├── config.py            # Pydantic settings (complete)
-    ├── exceptions.py        # Custom exceptions (complete)
-    ├── logger.py            # Structured logging (complete)
-    ├── main.py              # Typer CLI (TODO: wire OrchestratorAgent)
+    ├── config.py            # Pydantic settings 
+    ├── exceptions.py        # Custom exceptions 
+    ├── logger.py            # Structured logging 
+    ├── main.py              # Typer CLI 
     ├── agent/
-    │   ├── base.py          # BaseAgent — ReAct loop implemented (complete)
-    │   ├── orchestration.py # OrchestratorAgent — entirely TODO (your design)
-    │   └── prompts.py       # System prompts for example roles TODO (your design)
+    │   ├── base.py          # BaseAgent — ReAct loop implemented 
+    │   ├── orchestration.py # OrchestratorAgent — entirely  
+    │   └── prompts.py       # System prompts for example roles 
     ├── observability/
-    │   ├── observe.py       # @observe decorator & langfuse_context stub (complete)
-    │   ├── loop_detector.py # LoopDetector (complete)
-    │   └── cost_tracker.py  # CostTracker (TODO: log_completion, print_cost_breakdown)
+    │   ├── observe.py       # @observe decorator & langfuse_context
+    │   ├── loop_detector.py # LoopDetector 
+    │   └── cost_tracker.py  # CostTracker 
     └── tools/
-        ├── registry.py      # ToolRegistry (complete)
-        └── search_tool.py   # search_web + read_webpage (complete)
+        ├── registry.py      # ToolRegistry 
+        └── search_tool.py   # search_web + read_webpage 
 ```
 
 ---
@@ -48,39 +46,6 @@ uv run python tests/verify_components.py
 
 ---
 
-## Student Build Order
-
-Work through the remaining TODOs to complete the system.
-
-### Step 1 — `src/observability/cost_tracker.py`
-Implement `log_completion()` and `print_cost_breakdown()`. The foundation uses LiteLLM, so your cost tracker should extract usage from the standard response objects.
-
-**Teaches**: token extraction, usage monitoring, cost calculation.
-**Verify**: `uv run python tests/verify_components.py` passes all checks.
-
----
-
-### Step 2 — `src/agent/orchestration.py` → `OrchestratorAgent`
-Design and implement your own multi-agent pipeline. You have a working `BaseAgent` that handles reasoning and tool execution; now you must decide how to coordinate them.
-
-| Strategy | Description |
-|---|---|
-| Sequential chain | Researcher → Analyst → Writer |
-| Parallel + synthesize | Researcher ∥ Fact-checker → Writer |
-| Retry loop | Re-research if confidence is low |
-| Planner-first | Planner breaks query → specialists execute |
-| Your own idea | Surprise us! |
-
-**Teaches**: multi-agent design, orchestration patterns, complex async workflows.
-
----
-
-### Step 3 — `src/main.py` → `research()`
-Wire your `OrchestratorAgent` into the Typer CLI so it can be called from the terminal.
-
-**Verify**: `uv run python -m src.main --query "Compare LLMs"` produces a full report.
-
----
 
 ## Quick Reference
 
